@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UK Bank Holidays</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>UK Bank Holidays</h1>
+  </header>
+
+  <main class="layout">
+    <!-- Hero card -->
+    <section class="hero-card" id="hero-card">
+      <p class="hero-label">Next Bank Holiday</p>
+      <h2 class="hero-holiday-name" id="hero-holiday-name">
+        Spring Bank Holiday
+      </h2>
+      <p class="hero-countdown" id="hero-countdown">
+        In 26 days
+      </p>
+      <p class="hero-region" id="hero-region">
+        Region. England and Wales
+      </p>
+      <p class="hero-tip" id="hero-tip">
+        Take 4 days off to get a 9 day break.
+      </p>
+    </section>
+
+    <!-- Region toggle -->
+    <section class="controls">
+      <h2>Region</h2>
+      <div class="region-toggle">
+        <button
+          data-region="england-and-wales"
+          class="region-button region-button--active"
+        >
+          England &amp; Wales
+        </button>
+        <button
+          data-region="scotland"
+          class="region-button"
+        >
+          Scotland
+        </button>
+        <button
+          data-region="northern-ireland"
+          class="region-button"
+        >
+          Northern Ireland
+        </button>
+      </div>
+    </section>
+
+    <!-- Holiday table -->
+    <section class="holiday-list">
+      <h2>Upcoming Bank Holidays</h2>
+      <table class="holiday-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Holiday</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="holiday-table-body">
+          <!-- Rows will be injected by script.js -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Based on official UK government bank holiday data.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
