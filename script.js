@@ -7,7 +7,8 @@ let currentRegion = "england-and-wales";
 
 const heroHolidayNameEl = document.getElementById("hero-holiday-name");
 const heroCountdownEl = document.getElementById("hero-countdown");
-const heroRegionEl = document.getElementById("hero-region");
+const heroDateEl = document.getElementById("hero-date");
+//const heroRegionEl = document.getElementById("hero-region");
 const heroTipEl = document.getElementById("hero-tip");
 const tableBodyEl = document.getElementById("holiday-table-body");
 const regionButtons = document.querySelectorAll(".region-button");
@@ -24,7 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
       console.error("Error loading holidays", error);
       heroHolidayNameEl.textContent = "Could not load holiday data";
       heroCountdownEl.textContent = "";
-      heroRegionEl.textContent = "";
+      heroDateEl.textContent = formatDayMonthYear(new Date(h.date));
+      //heroRegionEl.textContent = "";
       heroTipEl.textContent = "";
     });
 });
@@ -49,7 +51,7 @@ function updateForRegion(region) {
   if (upcoming.length === 0) {
     heroHolidayNameEl.textContent = "No upcoming holidays";
     heroCountdownEl.textContent = "";
-    heroRegionEl.textContent = formatRegionLabel(region);
+    //heroRegionEl.textContent = formatRegionLabel(region);
     heroTipEl.textContent = "";
     tableBodyEl.innerHTML = "";
     return;
@@ -97,7 +99,7 @@ function renderHero(holiday, region, today) {
     heroCountdownEl.textContent = `In ${daysDiff} days`;
   }
 
-  heroRegionEl.textContent = `Region. ${formatRegionLabel(region)}`;
+  //heroRegionEl.textContent = `Region. ${formatRegionLabel(region)}`;
   heroTipEl.textContent = holiday.notes || "";
 }
 
@@ -111,7 +113,7 @@ function daysBetween(fromDate, toDate) {
 }
 
 // Helper. nice label for region
-
+// This function is no longer needed, as I am not displaying the region in the hero card anymore
 function formatRegionLabel(region) {
   switch (region) {
     case "england-and-wales":
@@ -166,13 +168,24 @@ function renderTable(holidays) {
 function formatDayMonth(date) {
   return date.toLocaleDateString("en-GB", {
     day: "2-digit",
-    month: "short"
+    month: "short",
+    year: "numeric"
   });
 }
 
 function formatWeekday(date) {
   return date.toLocaleDateString("en-GB", {
     weekday: "long"
+  });
+}
+
+// Used to display the date in the Hero card
+function formatDayMonthYear(date) {
+  return date.toLocaleDateString("en-GB", {
+    weekday: "short",
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
   });
 }
 

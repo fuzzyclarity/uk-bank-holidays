@@ -48,12 +48,6 @@
     "notes": "England, Wales and Northern Ireland"
   },
   {
-    "date": "2025-12-25",
-    "name": "Christmas Day",
-    "regions": ["england-and-wales", "scotland", "northern-ireland"],
-    "notes": "Take 3 days off for a 9 day break"
-  },
-  {
     "date": "2025-12-26",
     "name": "Boxing Day",
     "regions": ["england-and-wales", "scotland", "northern-ireland"],
@@ -176,18 +170,7 @@
       "northern-ireland",
       "scotland"
     ],
-    "notes": "",
-    "bunting": true
-  },
-  {
-    "date": "2025-12-28",
-    "name": "Boxing Day",
-    "regions": [
-      "england-and-wales",
-      "northern-ireland",
-      "scotland"
-    ],
-    "notes": "Substitute day",
+    "notes": "Take 3 days off for a 9 day break",
     "bunting": true
   },
   {

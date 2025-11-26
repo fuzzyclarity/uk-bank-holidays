@@ -11,7 +11,7 @@ body {
   padding: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  background-color: #fffcf7;
+  background-color: #F6F3EB;
   color: #111827;
   line-height: 1.5;
 }
@@ -27,28 +27,35 @@ body {
 /* 2. Header and footer */
 
 .site-header {
-  background-color: #fffbf3;
-  border-bottom: 1px solid #fde68a;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E0DCCF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
 }
 
 .header-inner {
   max-width: 960px;
   margin: 0 auto;
-  padding: 1.1rem 1rem 1.2rem;
+  padding: 1rem 1rem 1.2rem;
+}
+
+.site-header h1,
+.site-header p {
+  margin: 0;
+  padding: 0;
 }
 
 .site-header h1 {
-  margin: 0;
-  font-size: 1.9rem;
+  font-size: 2rem;
   font-weight: 750;
   letter-spacing: 0.01em;
 }
 
 .header-tagline {
-  margin: 0.25rem 0 0;
-  font-size: 0.96rem;
-  color: #6b7280;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: #6A6A6A;
 }
+
 
 
 .site-footer {
@@ -61,6 +68,7 @@ body {
 
 /* 3. Hero card */
 
+/* The first garish version
 .hero-card {
   background: radial-gradient(circle at top left, #fee2a2 0%, #fefce8 40%, #ffffff 100%);
   color: #1f2933;
@@ -73,7 +81,43 @@ body {
   position: relative;
   overflow: hidden;
 }
+ */
 
+ .hero-card-old {
+  position: relative;
+  background: linear-gradient(135deg, #FFF4D8 0%, #FFFFFF 100%);
+  color: #1F2933;
+  border-radius: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid #E6D7B4;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+}
+
+.hero-card {
+  position: relative;
+  background: #FFFFFF;
+  color: #1F2933;
+  border-radius: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  padding-top: 1.6rem;
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid #D8D8D8;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+.hero-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: #2A5D67; /* your teal */
+  box-shadow: 0 4px 4px rgba(0,0,0,0.05);
+}
 
 .hero-label {
   text-transform: uppercase;
@@ -98,6 +142,13 @@ body {
   font-weight: 550;
 }
 
+.hero-date {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: #6B6B6B;        /* quiet grey */
+  font-weight: 400;
+}
+
 .hero-region {
   margin: 0 0 0.25rem;
   font-size: 0.95rem;
@@ -105,11 +156,17 @@ body {
 }
 
 .hero-tip {
-  margin: 0;
+  margin: 0.6rem 0 0;
   font-size: 0.95rem;
-  color: #374151;
+  font-style: italic;
+  color: #444;
+  padding-left: 0.4rem;
+  border-left: 3px solid #2F6D76;   /* teal accent */
+  line-height: 1.4;
 }
-.hero-sun {
+
+/* The garish sun */
+.hero-sun-garish {
   position: absolute;
   right: 1.4rem;
   top: 1.5rem;
@@ -122,6 +179,22 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 1.2rem;
+}
+
+.hero-sun {
+  position: absolute;
+  right: 1.4rem;
+  top: 1.5rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #EEC180; /* soft sand */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #2A5D67; /* teal accent */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
 }
 
 
@@ -139,32 +212,40 @@ body {
 .region-toggle {
   display: inline-flex;
   border-radius: 999px;
-  background-color: #e5e7eb;
+  background-color: #E5E4DF;
   padding: 0.2rem;
 }
 
+/* Base button style */
+
 .region-button {
   border: none;
-  background: transparent;
+  background-color: transparent;
   padding: 0.45rem 0.9rem;
   border-radius: 999px;
   font-size: 0.9rem;
   cursor: pointer;
-  color: #374151;
-  transition: background-color 0.15s ease, color 0.15s ease,
+  color: #444;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
     box-shadow 0.15s ease;
 }
 
+/* Hover for inactive buttons */
+
 .region-button:hover {
-  /*background-color: rgba(255, 255, 255, 0.7); */
-  background-color: rgba(171, 139, 139, 0.7);
+  background-color: #D8D3C9;  /* soft warm grey */
 }
 
+/* Active pill */
+
 .region-button--active {
-  background-color: #0f172a;
-  color: #f9fafb;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.35);
+  background-color: #2A5D67;  /* teal accent */
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(42, 93, 103, 0.35);
 }
+
 
 /* 5. Holiday table */
 
@@ -183,7 +264,7 @@ body {
 }
 
 .holiday-table thead {
-  background-color: #f3f4f6;
+  background-color: #FFF9ED;
 }
 
 .holiday-table th,
@@ -196,15 +277,15 @@ body {
 .holiday-table th {
   font-weight: 600;
   color: #374151;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #E6E1D5;
 }
 
 .holiday-table tbody tr:nth-child(even) {
-  background-color: #f9fafb;
+  background-color: #FFFCF6;
 }
 
 .holiday-table tbody tr:hover {
-  background-color: #eef2ff;
+  background-color: #F0EBE0; /* #eef2ff; */
 }
 
 /* Date and notes styling inside cells */
